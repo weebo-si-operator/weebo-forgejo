@@ -31,7 +31,7 @@ pub struct ContentsResponse {
     #[serde(rename = "last_commit_sha", skip_serializing_if = "Option::is_none")]
     pub last_commit_sha: Option<String>,
     #[serde(rename = "last_commit_when", skip_serializing_if = "Option::is_none")]
-    pub last_commit_when: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub last_commit_when: Option<String>,
     #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     #[serde(rename = "path", skip_serializing_if = "Option::is_none")]

@@ -7,3 +7,6 @@ supportAsync: true
 # despite Forgejo's long positional parameter lists (repo search has 20+).
 useSingleRequestParameter: true
 preferUnsignedInt: false
+# Dates as RFC 3339 strings: chrono is unmaintained (RUSTSEC-2026-0543)
+# and the operator reads none of these fields.
+useChrono: false

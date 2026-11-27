@@ -21,7 +21,7 @@ pub struct User {
     #[serde(rename = "avatar_url", skip_serializing_if = "Option::is_none")]
     pub avatar_url: Option<String>,
     #[serde(rename = "created", skip_serializing_if = "Option::is_none")]
-    pub created: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub created: Option<String>,
     /// the user's description
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
@@ -48,7 +48,7 @@ pub struct User {
     #[serde(rename = "language", skip_serializing_if = "Option::is_none")]
     pub language: Option<String>,
     #[serde(rename = "last_login", skip_serializing_if = "Option::is_none")]
-    pub last_login: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub last_login: Option<String>,
     /// the user's location
     #[serde(rename = "location", skip_serializing_if = "Option::is_none")]
     pub location: Option<String>,

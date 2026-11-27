@@ -23,13 +23,13 @@ pub struct Issue {
     #[serde(rename = "body", skip_serializing_if = "Option::is_none")]
     pub body: Option<String>,
     #[serde(rename = "closed_at", skip_serializing_if = "Option::is_none")]
-    pub closed_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub closed_at: Option<String>,
     #[serde(rename = "comments", skip_serializing_if = "Option::is_none")]
     pub comments: Option<i64>,
     #[serde(rename = "created_at", skip_serializing_if = "Option::is_none")]
-    pub created_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub created_at: Option<String>,
     #[serde(rename = "due_date", skip_serializing_if = "Option::is_none")]
-    pub due_date: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub due_date: Option<String>,
     #[serde(rename = "html_url", skip_serializing_if = "Option::is_none")]
     pub html_url: Option<String>,
     #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
@@ -60,7 +60,7 @@ pub struct Issue {
     #[serde(rename = "title", skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
     #[serde(rename = "updated_at", skip_serializing_if = "Option::is_none")]
-    pub updated_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub updated_at: Option<String>,
     #[serde(rename = "url", skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
     #[serde(rename = "user", skip_serializing_if = "Option::is_none")]

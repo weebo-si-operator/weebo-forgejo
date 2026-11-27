@@ -24,7 +24,7 @@ pub struct CreateIssueOption {
     #[serde(rename = "closed", skip_serializing_if = "Option::is_none")]
     pub closed: Option<bool>,
     #[serde(rename = "due_date", skip_serializing_if = "Option::is_none")]
-    pub due_date: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub due_date: Option<String>,
     /// list of label ids
     #[serde(rename = "labels", skip_serializing_if = "Option::is_none")]
     pub labels: Option<Vec<i64>>,

@@ -20,7 +20,7 @@ pub struct Attachment {
     )]
     pub browser_download_url: Option<String>,
     #[serde(rename = "created_at", skip_serializing_if = "Option::is_none")]
-    pub created_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub created_at: Option<String>,
     #[serde(rename = "download_count", skip_serializing_if = "Option::is_none")]
     pub download_count: Option<i64>,
     #[serde(rename = "id", skip_serializing_if = "Option::is_none")]

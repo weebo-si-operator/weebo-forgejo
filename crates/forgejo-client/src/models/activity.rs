@@ -24,7 +24,7 @@ pub struct Activity {
     #[serde(rename = "content", skip_serializing_if = "Option::is_none")]
     pub content: Option<String>,
     #[serde(rename = "created", skip_serializing_if = "Option::is_none")]
-    pub created: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub created: Option<String>,
     #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
     pub id: Option<i64>,
     #[serde(rename = "is_private", skip_serializing_if = "Option::is_none")]

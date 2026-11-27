@@ -36,11 +36,11 @@ pub struct PullReview {
     #[serde(rename = "state", skip_serializing_if = "Option::is_none")]
     pub state: Option<String>,
     #[serde(rename = "submitted_at", skip_serializing_if = "Option::is_none")]
-    pub submitted_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub submitted_at: Option<String>,
     #[serde(rename = "team", skip_serializing_if = "Option::is_none")]
     pub team: Option<Box<models::Team>>,
     #[serde(rename = "updated_at", skip_serializing_if = "Option::is_none")]
-    pub updated_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub updated_at: Option<String>,
     #[serde(rename = "user", skip_serializing_if = "Option::is_none")]
     pub user: Option<Box<models::User>>,
 }

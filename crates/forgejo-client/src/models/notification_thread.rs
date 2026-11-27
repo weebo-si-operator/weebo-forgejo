@@ -25,7 +25,7 @@ pub struct NotificationThread {
     #[serde(rename = "unread", skip_serializing_if = "Option::is_none")]
     pub unread: Option<bool>,
     #[serde(rename = "updated_at", skip_serializing_if = "Option::is_none")]
-    pub updated_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub updated_at: Option<String>,
     #[serde(rename = "url", skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
 }

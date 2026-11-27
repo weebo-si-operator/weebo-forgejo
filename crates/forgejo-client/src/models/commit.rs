@@ -20,7 +20,7 @@ pub struct Commit {
     #[serde(rename = "committer", skip_serializing_if = "Option::is_none")]
     pub committer: Option<Box<models::User>>,
     #[serde(rename = "created", skip_serializing_if = "Option::is_none")]
-    pub created: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub created: Option<String>,
     #[serde(rename = "files", skip_serializing_if = "Option::is_none")]
     pub files: Option<Vec<models::CommitAffectedFiles>>,
     #[serde(rename = "html_url", skip_serializing_if = "Option::is_none")]

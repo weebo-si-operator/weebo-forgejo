@@ -17,13 +17,13 @@ pub struct PushMirror {
     #[serde(rename = "branch_filter", skip_serializing_if = "Option::is_none")]
     pub branch_filter: Option<String>,
     #[serde(rename = "created", skip_serializing_if = "Option::is_none")]
-    pub created: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub created: Option<String>,
     #[serde(rename = "interval", skip_serializing_if = "Option::is_none")]
     pub interval: Option<String>,
     #[serde(rename = "last_error", skip_serializing_if = "Option::is_none")]
     pub last_error: Option<String>,
     #[serde(rename = "last_update", skip_serializing_if = "Option::is_none")]
-    pub last_update: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub last_update: Option<String>,
     #[serde(rename = "public_key", skip_serializing_if = "Option::is_none")]
     pub public_key: Option<String>,
     #[serde(rename = "remote_address", skip_serializing_if = "Option::is_none")]

@@ -17,7 +17,7 @@ pub struct CommitStatus {
     #[serde(rename = "context", skip_serializing_if = "Option::is_none")]
     pub context: Option<String>,
     #[serde(rename = "created_at", skip_serializing_if = "Option::is_none")]
-    pub created_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub created_at: Option<String>,
     #[serde(rename = "creator", skip_serializing_if = "Option::is_none")]
     pub creator: Option<Box<models::User>>,
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
@@ -30,7 +30,7 @@ pub struct CommitStatus {
     #[serde(rename = "target_url", skip_serializing_if = "Option::is_none")]
     pub target_url: Option<String>,
     #[serde(rename = "updated_at", skip_serializing_if = "Option::is_none")]
-    pub updated_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub updated_at: Option<String>,
     #[serde(rename = "url", skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
 }

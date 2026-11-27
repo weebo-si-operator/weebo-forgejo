@@ -26,11 +26,11 @@ pub struct GpgKey {
     #[serde(rename = "can_sign", skip_serializing_if = "Option::is_none")]
     pub can_sign: Option<bool>,
     #[serde(rename = "created_at", skip_serializing_if = "Option::is_none")]
-    pub created_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub created_at: Option<String>,
     #[serde(rename = "emails", skip_serializing_if = "Option::is_none")]
     pub emails: Option<Vec<models::GpgKeyEmail>>,
     #[serde(rename = "expires_at", skip_serializing_if = "Option::is_none")]
-    pub expires_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub expires_at: Option<String>,
     #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
     pub id: Option<i64>,
     #[serde(rename = "key_id", skip_serializing_if = "Option::is_none")]

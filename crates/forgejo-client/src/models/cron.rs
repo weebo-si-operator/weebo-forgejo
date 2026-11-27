@@ -19,9 +19,9 @@ pub struct Cron {
     #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     #[serde(rename = "next", skip_serializing_if = "Option::is_none")]
-    pub next: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub next: Option<String>,
     #[serde(rename = "prev", skip_serializing_if = "Option::is_none")]
-    pub prev: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub prev: Option<String>,
     #[serde(rename = "schedule", skip_serializing_if = "Option::is_none")]
     pub schedule: Option<String>,
 }

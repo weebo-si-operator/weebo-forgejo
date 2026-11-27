@@ -15,7 +15,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct IssueDeadline {
     #[serde(rename = "due_date", skip_serializing_if = "Option::is_none")]
-    pub due_date: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub due_date: Option<String>,
 }
 
 impl IssueDeadline {

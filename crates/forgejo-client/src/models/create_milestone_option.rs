@@ -17,7 +17,7 @@ pub struct CreateMilestoneOption {
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
     #[serde(rename = "due_on", skip_serializing_if = "Option::is_none")]
-    pub due_on: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub due_on: Option<String>,
     #[serde(rename = "state", skip_serializing_if = "Option::is_none")]
     pub state: Option<State>,
     #[serde(rename = "title", skip_serializing_if = "Option::is_none")]

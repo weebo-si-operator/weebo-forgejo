@@ -15,12 +15,12 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct EditDeadlineOption {
     #[serde(rename = "due_date")]
-    pub due_date: chrono::DateTime<chrono::FixedOffset>,
+    pub due_date: String,
 }
 
 impl EditDeadlineOption {
     /// EditDeadlineOption options for creating a deadline
-    pub fn new(due_date: chrono::DateTime<chrono::FixedOffset>) -> EditDeadlineOption {
+    pub fn new(due_date: String) -> EditDeadlineOption {
         EditDeadlineOption { due_date }
     }
 }

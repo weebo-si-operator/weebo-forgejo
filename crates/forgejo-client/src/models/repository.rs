@@ -41,13 +41,13 @@ pub struct Repository {
     #[serde(rename = "archived", skip_serializing_if = "Option::is_none")]
     pub archived: Option<bool>,
     #[serde(rename = "archived_at", skip_serializing_if = "Option::is_none")]
-    pub archived_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub archived_at: Option<String>,
     #[serde(rename = "avatar_url", skip_serializing_if = "Option::is_none")]
     pub avatar_url: Option<String>,
     #[serde(rename = "clone_url", skip_serializing_if = "Option::is_none")]
     pub clone_url: Option<String>,
     #[serde(rename = "created_at", skip_serializing_if = "Option::is_none")]
-    pub created_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub created_at: Option<String>,
     #[serde(
         rename = "default_allow_maintainer_edit",
         skip_serializing_if = "Option::is_none"
@@ -131,7 +131,7 @@ pub struct Repository {
     #[serde(rename = "mirror_interval", skip_serializing_if = "Option::is_none")]
     pub mirror_interval: Option<String>,
     #[serde(rename = "mirror_updated", skip_serializing_if = "Option::is_none")]
-    pub mirror_updated: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub mirror_updated: Option<String>,
     #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     /// ObjectFormatName of the underlying git repository
@@ -166,7 +166,7 @@ pub struct Repository {
     #[serde(rename = "topics", skip_serializing_if = "Option::is_none")]
     pub topics: Option<Vec<String>>,
     #[serde(rename = "updated_at", skip_serializing_if = "Option::is_none")]
-    pub updated_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub updated_at: Option<String>,
     #[serde(rename = "url", skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
     #[serde(rename = "watchers_count", skip_serializing_if = "Option::is_none")]

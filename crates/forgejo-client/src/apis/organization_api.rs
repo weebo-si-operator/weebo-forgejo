@@ -368,7 +368,7 @@ pub struct OrgListActivityFeedsParams {
     /// name of the org
     pub org: String,
     /// the date of the activities to be found
-    pub date: Option<chrono::NaiveDate>,
+    pub date: Option<String>,
     /// page number of results to return (1-based)
     pub page: Option<i32>,
     /// page size of results
@@ -491,7 +491,7 @@ pub struct OrgListTeamActivityFeedsParams {
     /// id of the team
     pub id: i64,
     /// the date of the activities to be found
-    pub date: Option<chrono::NaiveDate>,
+    pub date: Option<String>,
     /// page number of results to return (1-based)
     pub page: Option<i32>,
     /// page size of results

@@ -16,7 +16,7 @@ pub struct BlockedUser {
     #[serde(rename = "block_id", skip_serializing_if = "Option::is_none")]
     pub block_id: Option<i64>,
     #[serde(rename = "created_at", skip_serializing_if = "Option::is_none")]
-    pub created_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub created_at: Option<String>,
 }
 
 impl BlockedUser {

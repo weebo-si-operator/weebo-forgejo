@@ -15,9 +15,9 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CommitDateOptions {
     #[serde(rename = "author", skip_serializing_if = "Option::is_none")]
-    pub author: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub author: Option<String>,
     #[serde(rename = "committer", skip_serializing_if = "Option::is_none")]
-    pub committer: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub committer: Option<String>,
 }
 
 impl CommitDateOptions {

@@ -15,7 +15,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AddTimeOption {
     #[serde(rename = "created", skip_serializing_if = "Option::is_none")]
-    pub created: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub created: Option<String>,
     /// time in seconds
     #[serde(rename = "time")]
     pub time: i64,

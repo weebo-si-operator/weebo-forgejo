@@ -45,7 +45,7 @@ pub struct BranchProtection {
     #[serde(rename = "branch_name", skip_serializing_if = "Option::is_none")]
     pub branch_name: Option<String>,
     #[serde(rename = "created_at", skip_serializing_if = "Option::is_none")]
-    pub created_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub created_at: Option<String>,
     #[serde(
         rename = "dismiss_stale_approvals",
         skip_serializing_if = "Option::is_none"
@@ -128,7 +128,7 @@ pub struct BranchProtection {
     )]
     pub unprotected_file_patterns: Option<String>,
     #[serde(rename = "updated_at", skip_serializing_if = "Option::is_none")]
-    pub updated_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub updated_at: Option<String>,
 }
 
 impl BranchProtection {

@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CommitMeta {
     #[serde(rename = "created", skip_serializing_if = "Option::is_none")]
-    pub created: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub created: Option<String>,
     #[serde(rename = "sha", skip_serializing_if = "Option::is_none")]
     pub sha: Option<String>,
     #[serde(rename = "url", skip_serializing_if = "Option::is_none")]

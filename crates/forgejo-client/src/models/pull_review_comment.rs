@@ -19,7 +19,7 @@ pub struct PullReviewComment {
     #[serde(rename = "commit_id", skip_serializing_if = "Option::is_none")]
     pub commit_id: Option<String>,
     #[serde(rename = "created_at", skip_serializing_if = "Option::is_none")]
-    pub created_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub created_at: Option<String>,
     #[serde(rename = "diff_hunk", skip_serializing_if = "Option::is_none")]
     pub diff_hunk: Option<String>,
     /// number of additional lines after the commented line (0 = single line comment)
@@ -32,11 +32,11 @@ pub struct PullReviewComment {
     #[serde(rename = "original_commit_id", skip_serializing_if = "Option::is_none")]
     pub original_commit_id: Option<String>,
     #[serde(rename = "original_position", skip_serializing_if = "Option::is_none")]
-    pub original_position: Option<i32>,
+    pub original_position: Option<u64>,
     #[serde(rename = "path", skip_serializing_if = "Option::is_none")]
     pub path: Option<String>,
     #[serde(rename = "position", skip_serializing_if = "Option::is_none")]
-    pub position: Option<i32>,
+    pub position: Option<u64>,
     #[serde(
         rename = "pull_request_review_id",
         skip_serializing_if = "Option::is_none"
@@ -47,7 +47,7 @@ pub struct PullReviewComment {
     #[serde(rename = "resolver", skip_serializing_if = "Option::is_none")]
     pub resolver: Option<Box<models::User>>,
     #[serde(rename = "updated_at", skip_serializing_if = "Option::is_none")]
-    pub updated_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub updated_at: Option<String>,
     #[serde(rename = "user", skip_serializing_if = "Option::is_none")]
     pub user: Option<Box<models::User>>,
 }

@@ -15,15 +15,15 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Milestone {
     #[serde(rename = "closed_at", skip_serializing_if = "Option::is_none")]
-    pub closed_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub closed_at: Option<String>,
     #[serde(rename = "closed_issues", skip_serializing_if = "Option::is_none")]
     pub closed_issues: Option<i64>,
     #[serde(rename = "created_at", skip_serializing_if = "Option::is_none")]
-    pub created_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub created_at: Option<String>,
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
     #[serde(rename = "due_on", skip_serializing_if = "Option::is_none")]
-    pub due_on: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub due_on: Option<String>,
     #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
     pub id: Option<i64>,
     #[serde(rename = "open_issues", skip_serializing_if = "Option::is_none")]
@@ -34,7 +34,7 @@ pub struct Milestone {
     #[serde(rename = "title", skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
     #[serde(rename = "updated_at", skip_serializing_if = "Option::is_none")]
-    pub updated_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub updated_at: Option<String>,
 }
 
 impl Milestone {

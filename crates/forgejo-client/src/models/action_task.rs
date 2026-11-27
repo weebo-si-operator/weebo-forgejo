@@ -15,7 +15,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ActionTask {
     #[serde(rename = "created_at", skip_serializing_if = "Option::is_none")]
-    pub created_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub created_at: Option<String>,
     #[serde(rename = "display_title", skip_serializing_if = "Option::is_none")]
     pub display_title: Option<String>,
     #[serde(rename = "event", skip_serializing_if = "Option::is_none")]
@@ -31,11 +31,11 @@ pub struct ActionTask {
     #[serde(rename = "run_number", skip_serializing_if = "Option::is_none")]
     pub run_number: Option<i64>,
     #[serde(rename = "run_started_at", skip_serializing_if = "Option::is_none")]
-    pub run_started_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub run_started_at: Option<String>,
     #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
     pub status: Option<String>,
     #[serde(rename = "updated_at", skip_serializing_if = "Option::is_none")]
-    pub updated_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub updated_at: Option<String>,
     #[serde(rename = "url", skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
     #[serde(rename = "workflow_id", skip_serializing_if = "Option::is_none")]

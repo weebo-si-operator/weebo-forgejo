@@ -21,7 +21,7 @@ pub struct PullRequestMeta {
     #[serde(rename = "merged", skip_serializing_if = "Option::is_none")]
     pub merged: Option<bool>,
     #[serde(rename = "merged_at", skip_serializing_if = "Option::is_none")]
-    pub merged_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub merged_at: Option<String>,
 }
 
 impl PullRequestMeta {

@@ -35,7 +35,10 @@ pub(super) async fn list(
                         .or_else(|| Some(format!("{}/{}", r.owner?, r.name?)))
                 })
                 .collect(),
-            created_at: t.created_at.map(|c| c.timestamp()),
+            created_at: t
+                .created_at
+                .and_then(|c| c.parse::<jiff::Timestamp>().ok())
+                .map(|c| c.as_second()),
         })
         .collect())
 }

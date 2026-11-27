@@ -111,7 +111,7 @@ pub struct IssueCreateIssueAttachmentParams {
     /// name of the attachment
     pub name: Option<String>,
     /// time of the attachment's creation. This is a timestamp in RFC 3339 format
-    pub updated_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub updated_at: Option<String>,
 }
 
 /// struct for passing parameters to the method [`issue_create_issue_blocking`]
@@ -140,7 +140,7 @@ pub struct IssueCreateIssueCommentAttachmentParams {
     /// name of the attachment
     pub name: Option<String>,
     /// time of the attachment's creation. This is a timestamp in RFC 3339 format
-    pub updated_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub updated_at: Option<String>,
 }
 
 /// struct for passing parameters to the method [`issue_create_issue_dependencies`]
@@ -453,9 +453,9 @@ pub struct IssueGetCommentsParams {
     /// index of the issue
     pub index: i64,
     /// if provided, only comments updated since the specified time are returned.
-    pub since: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub since: Option<String>,
     /// if provided, only comments updated before the provided time are returned.
-    pub before: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub before: Option<String>,
 }
 
 /// struct for passing parameters to the method [`issue_get_comments_and_timeline`]
@@ -468,13 +468,13 @@ pub struct IssueGetCommentsAndTimelineParams {
     /// index of the issue
     pub index: i64,
     /// if provided, only comments updated since the specified time are returned.
-    pub since: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub since: Option<String>,
     /// page number of results to return (1-based)
     pub page: Option<i32>,
     /// page size of results
     pub limit: Option<i32>,
     /// if provided, only comments updated before the provided time are returned.
-    pub before: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub before: Option<String>,
 }
 
 /// struct for passing parameters to the method [`issue_get_issue`]
@@ -587,9 +587,9 @@ pub struct IssueGetRepoCommentsParams {
     /// name of the repo
     pub repo: String,
     /// if provided, only comments updated since the provided time are returned.
-    pub since: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub since: Option<String>,
     /// if provided, only comments updated before the provided time are returned.
-    pub before: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub before: Option<String>,
     /// page number of results to return (1-based)
     pub page: Option<i32>,
     /// page size of results
@@ -666,9 +666,9 @@ pub struct IssueListIssuesParams {
     /// comma separated list of milestone names or ids. It uses names and fall back to ids. Fetch only issues that have any of this milestones. Non existent milestones are discarded
     pub milestones: Option<String>,
     /// Only show items updated after the given time. This is a timestamp in RFC 3339 format
-    pub since: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub since: Option<String>,
     /// Only show items updated before the given time. This is a timestamp in RFC 3339 format
-    pub before: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub before: Option<String>,
     /// Only show items which were created by the given user
     pub created_by: Option<String>,
     /// Only show items for which the given user is assigned
@@ -799,9 +799,9 @@ pub struct IssueSearchIssuesParams {
     /// Filter by issue type
     pub r#type: Option<String>,
     /// Only show issues updated after the given time (RFC 3339 format)
-    pub since: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub since: Option<String>,
     /// Only show issues updated before the given time (RFC 3339 format)
-    pub before: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub before: Option<String>,
     /// Filter issues or pulls assigned to the authenticated user
     pub assigned: Option<bool>,
     /// Filter issues or pulls created by the authenticated user
@@ -873,9 +873,9 @@ pub struct IssueTrackedTimesParams {
     /// optional filter by user (available for issue managers)
     pub user: Option<String>,
     /// Only show times updated after the given time. This is a timestamp in RFC 3339 format
-    pub since: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub since: Option<String>,
     /// Only show times updated before the given time. This is a timestamp in RFC 3339 format
-    pub before: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub before: Option<String>,
     /// page number of results to return (1-based)
     pub page: Option<i32>,
     /// page size of results

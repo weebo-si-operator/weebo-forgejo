@@ -26,7 +26,7 @@ pub struct Release {
     #[serde(rename = "body", skip_serializing_if = "Option::is_none")]
     pub body: Option<String>,
     #[serde(rename = "created_at", skip_serializing_if = "Option::is_none")]
-    pub created_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub created_at: Option<String>,
     #[serde(rename = "draft", skip_serializing_if = "Option::is_none")]
     pub draft: Option<bool>,
     #[serde(rename = "hide_archive_links", skip_serializing_if = "Option::is_none")]
@@ -40,7 +40,7 @@ pub struct Release {
     #[serde(rename = "prerelease", skip_serializing_if = "Option::is_none")]
     pub prerelease: Option<bool>,
     #[serde(rename = "published_at", skip_serializing_if = "Option::is_none")]
-    pub published_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub published_at: Option<String>,
     #[serde(rename = "tag_name", skip_serializing_if = "Option::is_none")]
     pub tag_name: Option<String>,
     #[serde(rename = "tarball_url", skip_serializing_if = "Option::is_none")]

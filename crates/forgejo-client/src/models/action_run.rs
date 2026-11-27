@@ -25,7 +25,7 @@ pub struct ActionRun {
     pub commit_sha: Option<String>,
     /// when the action run was created
     #[serde(rename = "created", skip_serializing_if = "Option::is_none")]
-    pub created: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub created: Option<String>,
     /// A Duration represents the elapsed time between two instants as an int64 nanosecond count. The representation limits the largest representable duration to approximately 290 years.
     #[serde(rename = "duration", skip_serializing_if = "Option::is_none")]
     pub duration: Option<i64>,
@@ -63,13 +63,13 @@ pub struct ActionRun {
     pub repository: Option<Box<models::Repository>>,
     /// when the action run was started
     #[serde(rename = "started", skip_serializing_if = "Option::is_none")]
-    pub started: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub started: Option<String>,
     /// the current status of this run
     #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
     pub status: Option<String>,
     /// when the action run was stopped
     #[serde(rename = "stopped", skip_serializing_if = "Option::is_none")]
-    pub stopped: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub stopped: Option<String>,
     /// the action run's title
     #[serde(rename = "title", skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
@@ -80,7 +80,7 @@ pub struct ActionRun {
     pub trigger_user: Option<Box<models::User>>,
     /// when the action run was last updated
     #[serde(rename = "updated", skip_serializing_if = "Option::is_none")]
-    pub updated: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub updated: Option<String>,
     /// the name of workflow file
     #[serde(rename = "workflow_id", skip_serializing_if = "Option::is_none")]
     pub workflow_id: Option<String>,

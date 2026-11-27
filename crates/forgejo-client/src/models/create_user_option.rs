@@ -16,7 +16,7 @@ use serde::{Deserialize, Serialize};
 pub struct CreateUserOption {
     /// For explicitly setting the user creation timestamp. Useful when users are migrated from other systems. When omitted, the user's creation timestamp will be set to \"now\".
     #[serde(rename = "created_at", skip_serializing_if = "Option::is_none")]
-    pub created_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub created_at: Option<String>,
     #[serde(rename = "email")]
     pub email: String,
     #[serde(rename = "full_name", skip_serializing_if = "Option::is_none")]

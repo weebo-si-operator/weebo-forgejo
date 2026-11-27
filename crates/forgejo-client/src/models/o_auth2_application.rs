@@ -23,7 +23,7 @@ pub struct OAuth2Application {
     )]
     pub confidential_client: Option<bool>,
     #[serde(rename = "created", skip_serializing_if = "Option::is_none")]
-    pub created: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub created: Option<String>,
     #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
     pub id: Option<i64>,
     #[serde(rename = "name", skip_serializing_if = "Option::is_none")]

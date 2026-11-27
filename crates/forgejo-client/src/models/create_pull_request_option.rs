@@ -23,7 +23,7 @@ pub struct CreatePullRequestOption {
     #[serde(rename = "body", skip_serializing_if = "Option::is_none")]
     pub body: Option<String>,
     #[serde(rename = "due_date", skip_serializing_if = "Option::is_none")]
-    pub due_date: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub due_date: Option<String>,
     #[serde(rename = "head", skip_serializing_if = "Option::is_none")]
     pub head: Option<String>,
     #[serde(rename = "labels", skip_serializing_if = "Option::is_none")]

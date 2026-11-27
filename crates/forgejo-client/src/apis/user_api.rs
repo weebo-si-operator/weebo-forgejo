@@ -330,9 +330,9 @@ pub struct UserCurrentTrackedTimesParams {
     /// page size of results
     pub limit: Option<i32>,
     /// Only show times updated after the given time. This is a timestamp in RFC 3339 format
-    pub since: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub since: Option<String>,
     /// Only show times updated before the given time. This is a timestamp in RFC 3339 format
-    pub before: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub before: Option<String>,
 }
 
 /// struct for passing parameters to the method [`user_delete_access_token`]
@@ -443,7 +443,7 @@ pub struct UserListActivityFeedsParams {
     /// if true, only show actions performed by the requested user
     pub only_performed_by: Option<bool>,
     /// the date of the activities to be found
-    pub date: Option<chrono::NaiveDate>,
+    pub date: Option<String>,
     /// page number of results to return (1-based)
     pub page: Option<i32>,
     /// page size of results

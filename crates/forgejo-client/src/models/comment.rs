@@ -22,7 +22,7 @@ pub struct Comment {
     pub body: Option<String>,
     /// The time of the comment's creation
     #[serde(rename = "created_at", skip_serializing_if = "Option::is_none")]
-    pub created_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub created_at: Option<String>,
     /// The HTML URL of the comment
     #[serde(rename = "html_url", skip_serializing_if = "Option::is_none")]
     pub html_url: Option<String>,
@@ -43,7 +43,7 @@ pub struct Comment {
     pub pull_request_url: Option<String>,
     /// The time of the comment's update
     #[serde(rename = "updated_at", skip_serializing_if = "Option::is_none")]
-    pub updated_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub updated_at: Option<String>,
     #[serde(rename = "user", skip_serializing_if = "Option::is_none")]
     pub user: Option<Box<models::User>>,
 }

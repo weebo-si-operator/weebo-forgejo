@@ -32,11 +32,11 @@ pub struct PullRequest {
     #[serde(rename = "changed_files", skip_serializing_if = "Option::is_none")]
     pub changed_files: Option<i64>,
     #[serde(rename = "closed_at", skip_serializing_if = "Option::is_none")]
-    pub closed_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub closed_at: Option<String>,
     #[serde(rename = "comments", skip_serializing_if = "Option::is_none")]
     pub comments: Option<i64>,
     #[serde(rename = "created_at", skip_serializing_if = "Option::is_none")]
-    pub created_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub created_at: Option<String>,
     #[serde(rename = "deletions", skip_serializing_if = "Option::is_none")]
     pub deletions: Option<i64>,
     #[serde(rename = "diff_url", skip_serializing_if = "Option::is_none")]
@@ -44,7 +44,7 @@ pub struct PullRequest {
     #[serde(rename = "draft", skip_serializing_if = "Option::is_none")]
     pub draft: Option<bool>,
     #[serde(rename = "due_date", skip_serializing_if = "Option::is_none")]
-    pub due_date: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub due_date: Option<String>,
     #[serde(rename = "flow", skip_serializing_if = "Option::is_none")]
     pub flow: Option<i64>,
     #[serde(rename = "head", skip_serializing_if = "Option::is_none")]
@@ -66,7 +66,7 @@ pub struct PullRequest {
     #[serde(rename = "merged", skip_serializing_if = "Option::is_none")]
     pub merged: Option<bool>,
     #[serde(rename = "merged_at", skip_serializing_if = "Option::is_none")]
-    pub merged_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub merged_at: Option<String>,
     #[serde(rename = "merged_by", skip_serializing_if = "Option::is_none")]
     pub merged_by: Option<Box<models::User>>,
     #[serde(rename = "milestone", skip_serializing_if = "Option::is_none")]
@@ -96,7 +96,7 @@ pub struct PullRequest {
     #[serde(rename = "title", skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
     #[serde(rename = "updated_at", skip_serializing_if = "Option::is_none")]
-    pub updated_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub updated_at: Option<String>,
     #[serde(rename = "url", skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
     #[serde(rename = "user", skip_serializing_if = "Option::is_none")]

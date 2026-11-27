@@ -21,12 +21,12 @@ pub struct ActionArtifact {
     )]
     pub archive_download_url: Option<String>,
     #[serde(rename = "created_at", skip_serializing_if = "Option::is_none")]
-    pub created_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub created_at: Option<String>,
     /// whether the artifact has expired
     #[serde(rename = "expired", skip_serializing_if = "Option::is_none")]
     pub expired: Option<bool>,
     #[serde(rename = "expires_at", skip_serializing_if = "Option::is_none")]
-    pub expires_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub expires_at: Option<String>,
     /// the artifact's ID
     #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
     pub id: Option<i64>,
@@ -40,7 +40,7 @@ pub struct ActionArtifact {
     #[serde(rename = "size_in_bytes", skip_serializing_if = "Option::is_none")]
     pub size_in_bytes: Option<i64>,
     #[serde(rename = "updated_at", skip_serializing_if = "Option::is_none")]
-    pub updated_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub updated_at: Option<String>,
 }
 
 impl ActionArtifact {

@@ -21,7 +21,7 @@ pub struct TimelineComment {
     #[serde(rename = "body", skip_serializing_if = "Option::is_none")]
     pub body: Option<String>,
     #[serde(rename = "created_at", skip_serializing_if = "Option::is_none")]
-    pub created_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub created_at: Option<String>,
     #[serde(rename = "dependent_issue", skip_serializing_if = "Option::is_none")]
     pub dependent_issue: Option<Box<models::Issue>>,
     #[serde(rename = "html_url", skip_serializing_if = "Option::is_none")]
@@ -71,7 +71,7 @@ pub struct TimelineComment {
     #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
     pub r#type: Option<String>,
     #[serde(rename = "updated_at", skip_serializing_if = "Option::is_none")]
-    pub updated_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub updated_at: Option<String>,
     #[serde(rename = "user", skip_serializing_if = "Option::is_none")]
     pub user: Option<Box<models::User>>,
 }

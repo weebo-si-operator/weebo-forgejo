@@ -23,9 +23,9 @@ pub struct NotifyGetListParams {
     /// filter notifications by subject type
     pub subject_type: Option<Vec<String>>,
     /// Only show notifications updated after the given time. This is a timestamp in RFC 3339 format
-    pub since: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub since: Option<String>,
     /// Only show notifications updated before the given time. This is a timestamp in RFC 3339 format
-    pub before: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub before: Option<String>,
     /// page number of results to return (1-based)
     pub page: Option<i32>,
     /// page size of results
@@ -46,9 +46,9 @@ pub struct NotifyGetRepoListParams {
     /// filter notifications by subject type
     pub subject_type: Option<Vec<String>>,
     /// Only show notifications updated after the given time. This is a timestamp in RFC 3339 format
-    pub since: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub since: Option<String>,
     /// Only show notifications updated before the given time. This is a timestamp in RFC 3339 format
-    pub before: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub before: Option<String>,
     /// page number of results to return (1-based)
     pub page: Option<i32>,
     /// page size of results
@@ -66,7 +66,7 @@ pub struct NotifyGetThreadParams {
 #[derive(Clone, Debug)]
 pub struct NotifyReadListParams {
     /// Describes the last point that notifications were checked. Anything updated since this time will not be updated.
-    pub last_read_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub last_read_at: Option<String>,
     /// If true, mark all notifications on this repo. Default value is false
     pub all: Option<bool>,
     /// Mark notifications with the provided status types. Options are: unread, read and/or pinned. Defaults to unread.
@@ -89,7 +89,7 @@ pub struct NotifyReadRepoListParams {
     /// Status to mark notifications as. Defaults to read.
     pub to_status: Option<String>,
     /// Describes the last point that notifications were checked. Anything updated since this time will not be updated.
-    pub last_read_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub last_read_at: Option<String>,
 }
 
 /// struct for passing parameters to the method [`notify_read_thread`]

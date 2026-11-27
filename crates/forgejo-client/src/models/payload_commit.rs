@@ -30,7 +30,7 @@ pub struct PayloadCommit {
     #[serde(rename = "removed", skip_serializing_if = "Option::is_none")]
     pub removed: Option<Vec<String>>,
     #[serde(rename = "timestamp", skip_serializing_if = "Option::is_none")]
-    pub timestamp: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub timestamp: Option<String>,
     #[serde(rename = "url", skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
     #[serde(rename = "verification", skip_serializing_if = "Option::is_none")]

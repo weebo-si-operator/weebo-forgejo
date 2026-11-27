@@ -22,7 +22,7 @@ pub struct EditIssueOption {
     #[serde(rename = "body", skip_serializing_if = "Option::is_none")]
     pub body: Option<String>,
     #[serde(rename = "due_date", skip_serializing_if = "Option::is_none")]
-    pub due_date: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub due_date: Option<String>,
     #[serde(rename = "milestone", skip_serializing_if = "Option::is_none")]
     pub milestone: Option<i64>,
     #[serde(rename = "ref", skip_serializing_if = "Option::is_none")]
@@ -34,7 +34,7 @@ pub struct EditIssueOption {
     #[serde(rename = "unset_due_date", skip_serializing_if = "Option::is_none")]
     pub unset_due_date: Option<bool>,
     #[serde(rename = "updated_at", skip_serializing_if = "Option::is_none")]
-    pub updated_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub updated_at: Option<String>,
 }
 
 impl EditIssueOption {

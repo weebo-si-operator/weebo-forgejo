@@ -18,7 +18,7 @@ pub struct FileCommitResponse {
     #[serde(rename = "committer", skip_serializing_if = "Option::is_none")]
     pub committer: Option<Box<models::CommitUser>>,
     #[serde(rename = "created", skip_serializing_if = "Option::is_none")]
-    pub created: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub created: Option<String>,
     #[serde(rename = "html_url", skip_serializing_if = "Option::is_none")]
     pub html_url: Option<String>,
     #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
