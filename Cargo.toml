@@ -60,11 +60,7 @@ axum-server = { version = "0.8", default-features = false, features = [
 ] }
 rustls = { version = "0.23", features = ["ring"] }
 wiremock = "0.6"
-vaultrs = "0.8"
 opentelemetry = "0.33"
-opentelemetry-otlp = { version = "0.33", features = ["grpc-tonic", "trace", "metrics"] }
-opentelemetry_sdk = { version = "0.33", features = ["trace", "metrics"] }
-tracing-opentelemetry = "0.34"
 anyhow = "1"
 clap = { version = "4", features = ["derive", "env"] }
 async-trait = "0.1"
@@ -73,7 +69,6 @@ rand = "0.9"
 sha2 = "0.10"
 ssh-key = { version = "0.6", features = ["ed25519", "getrandom"] }
 reqwest = { version = "0.13", default-features = false, features = ["rustls"] }
-envtest = "0.4"
 
 # weebo-good-practice: every deny is lifted only by `#[expect(<lint>, reason = "...")]`
 # on the smallest item or statement. forgejo-client (generated) doesn't opt in.

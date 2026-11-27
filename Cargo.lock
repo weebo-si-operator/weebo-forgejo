@@ -14,11 +14,9 @@ dependencies = [
  "axum-server 0.8.0",
  "base64 0.22.1",
  "domain",
- "futures",
  "http-body-util",
  "k8s-openapi",
  "kube",
- "opentelemetry",
  "rcgen",
  "reqwest",
  "rustls",
@@ -162,7 +160,6 @@ checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
 name = "api"
 version = "0.11.0"
 dependencies = [
- "domain",
  "k8s-openapi",
  "kube",
  "schemars",
@@ -4169,9 +4166,6 @@ dependencies = [
  "api",
  "application",
  "async-trait",
- "kube",
- "serde",
- "tokio",
  "weebo-kit-testkit",
 ]
 
