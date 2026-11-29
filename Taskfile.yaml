@@ -114,7 +114,7 @@ tasks:
       # deny.toml's RUSTSEC-2026-0620 exception ends on 2026-12-05 (cargo-deny
       # has no expiry of its own): past it the gate reopens. Delete this line
       # with the entry.
-      - '[ "$(date -u +%Y%m%d)" -le 20261205 ] || { echo "deny.toml: the RUSTSEC-2026-0620 exception expired on 2026-12-05, check again or remove it" >&2; exit 1; }'
+      - '[ "$(date -u +%Y%m%d)" -le 20261205 ] || { echo "the dated exceptions (RUSTSEC-2026-0620 in deny.toml, CVE-2026-137898 in .grype.yaml) expired on 2026-12-05, check again or remove them" >&2; exit 1; }'
       # advisories (RUSTSEC, yanked, unmaintained), licenses and sources —
       # see deny.toml — then trivy on Cargo.lock as a second opinion.
       - task: rust:audit
