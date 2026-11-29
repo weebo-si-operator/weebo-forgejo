@@ -130,8 +130,14 @@ impl Governed for ForgejoOrganization {
     fn organizations(&self) -> Vec<Named<'_>> {
         vec![Named::Own(&self.spec.name)]
     }
+    // Without an owner the operator's admin account owns it: a user too,
+    // or `allowedUsers` would vacuously cover an organization nobody of
+    // the namespace owns.
     fn users(&self) -> Vec<Named<'_>> {
-        refs([self.spec.owner_ref.as_ref()])
+        vec![match &self.spec.owner_ref {
+            Some(r) => Named::Ref(r),
+            None => Named::Own(allow_list::INSTANCE_ADMIN),
+        }]
     }
 }
 
@@ -430,6 +436,71 @@ mod tests {
             check(&ask(&admin), &[]).is_ok(),
             "no policy, no restriction"
         );
+    }
+
+    #[test]
+    fn an_organization_without_owner_is_the_instance_admins() {
+        let org = |owner: Option<&str>| -> ForgejoOrganization {
+            serde_json::from_value(serde_json::json!({
+                "apiVersion": "forgejo.weebo.io/v1alpha1", "kind": "ForgejoOrganization",
+                "metadata": {"name": "org"},
+                "spec": {
+                    "name": "portail-sdk",
+                    "ownerRef": owner.map(|n| serde_json::json!({"name": n})),
+                },
+            }))
+            .unwrap()
+        };
+        let users = |o: &ForgejoOrganization| -> Vec<String> {
+            o.users()
+                .into_iter()
+                .map(|n| match n {
+                    Named::Own(name) => name.to_string(),
+                    Named::Ref(r) => r.name.clone().unwrap(),
+                })
+                .collect()
+        };
+        assert_eq!(users(&org(Some("max"))), ["max"]);
+        assert_eq!(users(&org(None)), [allow_list::INSTANCE_ADMIN]);
+
+        let policies = vec![vec![NamespaceRule {
+            namespaces: vec!["team-portail".into()],
+            allowed_kinds: vec![NamespacedKind::ForgejoOrganization],
+            allowed_organizations: Some(vec!["portail-*".into()]),
+            allowed_users: Some(vec!["max".into()]),
+            allowed_templates: None,
+            effect: ApiEffect::Allow,
+        }]];
+        let ask = |name: &str, o: &ForgejoOrganization| {
+            let orgs = vec![name.to_string()];
+            let users = users(o);
+            check(
+                &allow_list::request("team-portail", Kind::Organization, &orgs, &users, &[]),
+                &policies,
+            )
+        };
+        assert!(ask("portail-sdk", &org(Some("max"))).is_ok());
+        assert!(ask("portail-sdk", &org(None)).is_err(), "no owner");
+        assert!(ask("weebo-x", &org(Some("max"))).is_err(), "other prefix");
+    }
+
+    #[test]
+    fn a_star_in_allowed_users_names_no_admin() {
+        let policies = vec![vec![NamespaceRule {
+            namespaces: vec!["*".into()],
+            allowed_kinds: vec![NamespacedKind::ForgejoAccessToken],
+            allowed_organizations: Some(vec!["*".into()]),
+            allowed_users: Some(vec!["*".into()]),
+            allowed_templates: None,
+            effect: ApiEffect::Allow,
+        }]];
+        for admin in ["root", allow_list::INSTANCE_ADMIN] {
+            assert!(
+                check_admin_credentials("x", Kind::AccessToken, &[admin.to_string()], &policies)
+                    .is_err(),
+                "{admin}"
+            );
+        }
     }
 
     fn app(owner: Option<&str>) -> ForgejoOAuth2Application {

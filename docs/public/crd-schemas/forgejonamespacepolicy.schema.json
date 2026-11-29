@@ -28,7 +28,7 @@
             "type": "array"
           },
           "allowedOrganizations": {
-            "description": "Organizations (Forgejo names) the namespace may manage or reference —\na `ForgejoOrganization`'s own name, the owner of its repositories\nand teams, the target of its org webhooks — whether through a CR or\na `remoteName`. Unset: any. On a `Deny` rule: only deny requests\nreferencing one of these.",
+            "description": "Organizations (Forgejo names, `*`, or a prefix glob like `team-*`;\ncase ignored, as in Forgejo) the namespace may manage or reference —\na `ForgejoOrganization`'s own name, the owner of its repositories\nand teams, the target of its org webhooks — whether through a CR or\na `remoteName`. Unset: any. On a `Deny` rule: only deny requests\nreferencing one of these.",
             "items": {
               "type": "string"
             },
@@ -44,7 +44,7 @@
             "type": "array"
           },
           "allowedUsers": {
-            "description": "Users (Forgejo logins) the namespace may manage or reference — a\n`ForgejoUser`'s own login, the owner of a repository, organization\nor OAuth2 application, a team member, the holder of an access token\nor SSH key — whether through a CR or a `remoteName`. Unset: any.\nRestricting this is what stops a namespace from minting tokens for\na privileged account. On a `Deny` rule: only deny requests\nreferencing one of these.",
+            "description": "Users (Forgejo logins, exact names only: `*` is not a pattern here;\ncase ignored) the namespace may manage or reference — a\n`ForgejoUser`'s own login, the owner of a repository, organization\nor OAuth2 application, a team member, the holder of an access token\nor SSH key — whether through a CR or a `remoteName`. Unset: any.\nRestricting this is what stops a namespace from minting tokens for\na privileged account. On a `Deny` rule: only deny requests\nreferencing one of these.",
             "items": {
               "type": "string"
             },

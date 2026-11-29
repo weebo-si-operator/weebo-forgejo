@@ -73,6 +73,11 @@ and everything it references (`organizationRef`, `userRef`, `ownerRef`,
 the operator can't read its flags there, so its credentials need an
 explicit `allowedUsers` entry.
 
+Names are compared without case, as Forgejo does. `allowedOrganizations`
+also takes `*` and a prefix glob: `team-*` covers `team-a`, not `team`.
+`allowedUsers` takes exact logins only — `*` there is the literal name, so
+it never names every user or `@instance-admin`.
+
 ### Templates
 
 `allowedTemplates` restricts the template repositories a namespace may
@@ -109,13 +114,14 @@ A rule must cover what the CR points at:
 | `ForgejoWebhook` on an organization | That organization |
 | `ForgejoWebhook` on a repository | Nothing beyond the repository, which must be in the same namespace and is checked itself |
 | `ForgejoDeployKey` | Nothing beyond the repository, as above |
+| `ForgejoOrganization` | Its own name; its owner (`ownerRef`), or `@instance-admin` without one |
 | `ForgejoOAuth2Application` | Its owner (`ownerRef`), or `@instance-admin` without one |
 | `ForgejoAccessToken` | Its user (`userRef`) |
 
-**`@instance-admin`.** An OAuth2 application without `ownerRef` belongs to
-the operator's own admin account. For the allow-list, it references the
-special user `@instance-admin`. A rule that restricts `allowedUsers` only
-allows such an application if it lists `@instance-admin`.
+**`@instance-admin`.** An OAuth2 application or an organization without
+`ownerRef` belongs to the operator's own admin account. For the allow-list,
+it references the special user `@instance-admin`. A rule that restricts
+`allowedUsers` only allows it if it lists `@instance-admin`.
 
 **Site-admin credentials.** A token, SSH key or OAuth2 application of a
 site admin — a `ForgejoUser` with `admin: true`, a user observed

@@ -37,14 +37,16 @@ pub struct NamespaceRule {
     /// Namespace names, `*` for all, or a prefix glob like `team-*`.
     pub namespaces: Vec<String>,
     pub allowed_kinds: Vec<NamespacedKind>,
-    /// Organizations (Forgejo names) the namespace may manage or reference —
+    /// Organizations (Forgejo names, `*`, or a prefix glob like `team-*`;
+    /// case ignored, as in Forgejo) the namespace may manage or reference —
     /// a `ForgejoOrganization`'s own name, the owner of its repositories
     /// and teams, the target of its org webhooks — whether through a CR or
     /// a `remoteName`. Unset: any. On a `Deny` rule: only deny requests
     /// referencing one of these.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub allowed_organizations: Option<Vec<String>>,
-    /// Users (Forgejo logins) the namespace may manage or reference — a
+    /// Users (Forgejo logins, exact names only: `*` is not a pattern here;
+    /// case ignored) the namespace may manage or reference — a
     /// `ForgejoUser`'s own login, the owner of a repository, organization
     /// or OAuth2 application, a team member, the holder of an access token
     /// or SSH key — whether through a CR or a `remoteName`. Unset: any.

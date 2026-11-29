@@ -6,13 +6,16 @@
 //! template repositories it generates from by Forgejo name. See
 //! `.prompt/plan.md`, "Sécurité opérationnelle & déploiement".
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 pub use weebo_kit_domain::allow_list::{Decision, Effect};
 
 /// Named in denial messages.
 pub const POLICY_KIND: &str = "ForgejoNamespacePolicy";
-/// Scope dimension: `ForgejoOrganization` CR names.
+/// Scope dimension: `ForgejoOrganization` CR names. The only dimension
+/// matched by pattern in the kit (exact name, `*`, prefix glob such as
+/// `team-*`); `users` stays exact, or `allowedUsers: ["*"]` would name
+/// every site admin and `@instance-admin`.
 pub const ORGANIZATIONS: &str = "organizations";
 /// Scope dimension: `ForgejoUser` CR names.
 pub const USERS: &str = "users";
@@ -83,6 +86,7 @@ pub fn rule(
         namespaces,
         kinds,
         scopes,
+        patterned: BTreeSet::from([ORGANIZATIONS]),
         effect,
     }
 }
@@ -114,10 +118,32 @@ pub fn evaluate(request: &Request<'_>, rules: &[Rule], policies_exist: bool) -> 
     // patterns by the requested templates they match, which decides the
     // same as matching the patterns themselves.
     let asked = request.references.get(TEMPLATES).copied().unwrap_or(&[]);
+    // Forgejo compares organization and user names without case: so does
+    // the policy, or `a-B` would slip past a Deny written for `a-b`.
+    let lower = |names: &[String]| -> Vec<String> {
+        names.iter().map(|n| n.to_ascii_lowercase()).collect()
+    };
+    let organizations = lower(
+        request
+            .references
+            .get(ORGANIZATIONS)
+            .copied()
+            .unwrap_or(&[]),
+    );
+    let users = lower(request.references.get(USERS).copied().unwrap_or(&[]));
+    let mut request = request.clone();
+    request.references.insert(ORGANIZATIONS, &organizations);
+    request.references.insert(USERS, &users);
+    let request = &request;
     let rules: Vec<Rule> = rules
         .iter()
         .map(|rule| {
             let mut rule = rule.clone();
+            for dimension in [ORGANIZATIONS, USERS] {
+                if let Some(names) = rule.scopes.get_mut(dimension) {
+                    *names = lower(names);
+                }
+            }
             if let Some(patterns) = rule.scopes.get_mut(TEMPLATES) {
                 *patterns = asked
                     .iter()
@@ -181,6 +207,57 @@ mod tests {
                     .into()
             )
         );
+    }
+
+    #[test]
+    fn organizations_match_patterns_users_do_not() {
+        let rules = [
+            rule(
+                s(&["team-portail"]),
+                vec![Kind::Organization],
+                Some(s(&["portail-*"])),
+                Some(s(&["*"])),
+                None,
+                Effect::Allow,
+            ),
+            rule(
+                s(&["team-portail"]),
+                vec![Kind::Organization],
+                Some(s(&["portail-ops", "portail-ops-*"])),
+                None,
+                None,
+                Effect::Deny,
+            ),
+        ];
+        let ask = |org: &str, user: &str| {
+            evaluate(
+                &request(
+                    "team-portail",
+                    Kind::Organization,
+                    &s(&[org]),
+                    &s(&[user]),
+                    &[],
+                ),
+                &rules,
+                true,
+            )
+        };
+        assert_eq!(ask("portail-sdk", "*"), Decision::Allowed);
+        // `allowedUsers: ["*"]` is the literal name, never "anyone".
+        assert!(matches!(ask("portail-sdk", "max"), Decision::Denied(_)));
+        assert!(matches!(
+            ask("portail-sdk", INSTANCE_ADMIN),
+            Decision::Denied(_)
+        ));
+        assert!(matches!(ask("portail", "*"), Decision::Denied(_)));
+        assert!(matches!(ask("weebo-x", "*"), Decision::Denied(_)));
+        // Case never changes a decision, either way.
+        assert_eq!(ask("Portail-SDK", "*"), Decision::Allowed);
+        assert!(matches!(ask("portail-OPS", "*"), Decision::Denied(_)));
+        assert!(matches!(ask("Portail-Ops-ci", "*"), Decision::Denied(_)));
+        // Another team's prefix, carved out by a generated Deny.
+        assert!(matches!(ask("portail-ops", "*"), Decision::Denied(_)));
+        assert!(matches!(ask("portail-ops-ci", "*"), Decision::Denied(_)));
     }
 
     #[test]
