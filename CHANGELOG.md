@@ -2,6 +2,12 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.12.1](https://github.com/weebo-si-operator/weebo-forgejo/compare/0c74a0c1cea82f65a8d09ed6a96d6dc0aaff98a8..v0.12.1) - 2026-11-29
+#### Bug Fixes
+- (**image**) newer core-runtime base, dated exception for pam-libs CVE-2026-137898 - ([0c74a0c](https://github.com/weebo-si-operator/weebo-forgejo/commit/0c74a0c1cea82f65a8d09ed6a96d6dc0aaff98a8)) - Max Batleforc, Claude Fable 5.2
+
+- - -
+
 ## [v0.12.0](https://github.com/weebo-si-operator/weebo-forgejo/compare/49d32ec6af24c75cac7789bc12b532d1f59c709d..v0.12.0) - 2026-11-29
 #### Features
 - (**policy**) organization patterns, names without case, owner required - ([8a52ae2](https://github.com/weebo-si-operator/weebo-forgejo/commit/8a52ae2680931356c8afe31911ff7f79d6f897b8)) - Max Batleforc, Claude Fable 5.2
