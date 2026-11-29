@@ -2,6 +2,18 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.12.0](https://github.com/weebo-si-operator/weebo-forgejo/compare/49d32ec6af24c75cac7789bc12b532d1f59c709d..v0.12.0) - 2026-11-29
+#### Features
+- (**policy**) organization patterns, names without case, owner required - ([8a52ae2](https://github.com/weebo-si-operator/weebo-forgejo/commit/8a52ae2680931356c8afe31911ff7f79d6f897b8)) - Max Batleforc, Claude Fable 5.2
+#### Miscellaneous Chores
+- (**deps**) weebo-operator-kit v0.34.0, back on a tag - ([1f984cd](https://github.com/weebo-si-operator/weebo-forgejo/commit/1f984cd9c32727cc49ef08b1616ea1bb6b59b0f5)) - Max Batleforc, Claude Fable 5.2
+- (**deps**) drop unused dependencies, clear cargo warnings - ([5f9b486](https://github.com/weebo-si-operator/weebo-forgejo/commit/5f9b486811699e749dcc04bbee0f23788257ae8b)) - Max Batleforc, Claude Opus 5.5
+- (**deps**) weebo-operator-kit v0.33.0 (kube 5, k8s-openapi 0.29) - ([2b9a161](https://github.com/weebo-si-operator/weebo-forgejo/commit/2b9a1610cde9d10c1d5f8c7340d6ca5e6c306522)) - Max Batleforc, Claude Opus 5.5
+- (**deps**) mise upgrade - ([49d32ec](https://github.com/weebo-si-operator/weebo-forgejo/commit/49d32ec6af24c75cac7789bc12b532d1f59c709d)) - Max Batleforc, Claude Opus 5.5
+- (**security**) dated exception for RUSTSEC-2026-0620, until 2026-12-05 - ([364180e](https://github.com/weebo-si-operator/weebo-forgejo/commit/364180e67b11a0f1c2585c5e835082e4711aceda)) - Max Batleforc, Claude Fable 5.2
+
+- - -
+
 ## [v0.11.0](https://github.com/weebo-si-operator/weebo-forgejo/compare/f39952f244293b5e2ae76650f945a533c4a3c336..v0.11.0) - 2026-11-14
 #### Features
 - (**chart**) networkPolicy.kind CiliumNetworkPolicy (kit v0.32.0) - ([f39952f](https://github.com/weebo-si-operator/weebo-forgejo/commit/f39952f244293b5e2ae76650f945a533c4a3c336)) - Max Batleforc, Claude Opus 5.5
