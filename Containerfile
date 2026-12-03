@@ -36,7 +36,7 @@ RUN find crates -name '*.rs' -exec touch {} + && \
 # Red Hat Hummingbird core runtime: minimal, continuously rebuilt for CVEs.
 # Grype reads its RPM database (Trivy doesn't know the OS); its accepted
 # findings are .grype.yaml's.
-FROM registry.access.redhat.com/hi/core-runtime:latest@sha256:b89211eabec2378de257b754643579aabb9b87bc67ed8411dcef0b9ef8142d68 AS runtime
+FROM registry.access.redhat.com/hi/core-runtime:latest@sha256:c1ca8c954cfe5e9474018d0611d8dc09cf9bf2e4b4a88d7045d94208fa286353 AS runtime
 
 COPY --from=builder /build/target/release/operator /usr/local/bin/operator
 # The adoption tool, runnable from the same image (docs: "Migration").

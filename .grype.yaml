@@ -1,15 +1,5 @@
 # Accepted findings of the publish workflow's image scan (Grype), each
 # scoped and justified. Package names are regular expressions.
-ignore:
-  # CVE-2026-137898, pam-libs 1.7.2-4.1.hum1 of Red Hat Hummingbird's core
-  # runtime: no fix shipped yet, and the latest hi/core-runtime digest
-  # carries the same build (checked on 2026-11-29 with Grype 0.120.1; EPSS
-  # 0.3 %). Nothing in the image calls PAM: the operator and the importer
-  # do not link it (no pam crate in Cargo.lock) and the image runs no login
-  # service. Accepted on 2026-11-29 for the main image; the `-static` image
-  # carries no pam-libs. Expires on 2026-12-05: drop it once Red Hat ships
-  # the fix, or re-justify it then.
-  - vulnerability: CVE-2026-137898
-    package:
-      name: '^pam-libs$'
-      type: rpm
+# None today: CVE-2026-137898 (pam-libs) is fixed in the core-runtime
+# digest of 2026-12-02 (pam-libs 1.7.2-4.2.hum1, checked with Grype 0.120.1).
+ignore: []
