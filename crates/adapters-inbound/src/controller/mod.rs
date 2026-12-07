@@ -431,6 +431,16 @@ impl application::ports::SecretStore for UnresolvedSecretStore {
     ) -> Result<bool, application::ports::SecretStoreError> {
         Err(self.0.clone())
     }
+    async fn read(
+        &self,
+        _: &api::common::SecretTarget,
+        _: &application::ports::SecretOwner<'_>,
+    ) -> Result<
+        Option<std::collections::BTreeMap<String, String>>,
+        application::ports::SecretStoreError,
+    > {
+        Err(self.0.clone())
+    }
     async fn delete(
         &self,
         _: &api::common::SecretTarget,

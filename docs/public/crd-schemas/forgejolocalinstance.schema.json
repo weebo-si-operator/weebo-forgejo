@@ -79,9 +79,11 @@
           "nullable": true,
           "properties": {
             "key": {
+              "description": "The key in the `Secret`'s `data` holding the value.",
               "type": "string"
             },
             "name": {
+              "description": "The `Secret`'s `metadata.name`, in the CR's own namespace.",
               "type": "string"
             }
           },
@@ -103,9 +105,11 @@
       "description": "Key of a `Secret` of this namespace holding the API token the\noperator acts with (a site admin's for user and organization\nmanagement). Re-read on every gateway call, so rotating it needs no\nrestart. The `Secret` must carry the label\n`forgejo.weebo.io/instance-token: \"true\"`: the operator reads it with\nits own rights, so only a Secret labelled for that use is ever sent\nto the instance's URL.",
       "properties": {
         "key": {
+          "description": "The key in the `Secret`'s `data` holding the value.",
           "type": "string"
         },
         "name": {
+          "description": "The `Secret`'s `metadata.name`, in the CR's own namespace.",
           "type": "string"
         }
       },

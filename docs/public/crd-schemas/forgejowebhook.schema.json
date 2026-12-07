@@ -16,9 +16,11 @@
       "nullable": true,
       "properties": {
         "key": {
+          "description": "The key in the `Secret`'s `data` holding the value.",
           "type": "string"
         },
         "name": {
+          "description": "The `Secret`'s `metadata.name`, in the CR's own namespace.",
           "type": "string"
         }
       },
@@ -152,9 +154,11 @@
       "nullable": true,
       "properties": {
         "key": {
+          "description": "The key in the `Secret`'s `data` holding the value.",
           "type": "string"
         },
         "name": {
+          "description": "The `Secret`'s `metadata.name`, in the CR's own namespace.",
           "type": "string"
         }
       },
