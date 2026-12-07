@@ -2,6 +2,17 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.13.0](https://github.com/weebo-si-operator/weebo-forgejo/compare/99075d97d8e8bb5c366b518ed11676ce71fc6739..v0.13.0) - 2026-12-07
+#### Bug Fixes
+- (**deps**) move off the yanked pin-project-lite 0.2.18 and sha2 0.11.2 - ([da7d891](https://github.com/weebo-si-operator/weebo-forgejo/commit/da7d891cd51b21085a47839eb1a84fac3c246f3b)) - Max Batleforc, Claude Opus 5.5
+- (**image**) core-runtime of 2026-12-02, drop the pam-libs exception - ([99075d9](https://github.com/weebo-si-operator/weebo-forgejo/commit/99075d97d8e8bb5c366b518ed11676ce71fc6739)) - Max Batleforc, Claude Opus 5.5
+#### Build system
+- ![BREAKING](https://img.shields.io/badge/BREAKING-red) (**deps**) move to weebo-operator-kit v0.38.0 - ([8d98f93](https://github.com/weebo-si-operator/weebo-forgejo/commit/8d98f93e95f9f5bb7d23e4723a4f38c25cabd37a)) - Max Batleforc, Claude Opus 5.5
+#### Miscellaneous Chores
+- (**audit**) extend the RUSTSEC-2026-0620 exception to 2026-12-12 - ([a21b6df](https://github.com/weebo-si-operator/weebo-forgejo/commit/a21b6df5b20f9c1afa3514bf14251ca3a3a5b4f0)) - Max Batleforc, Claude Opus 5.5
+
+- - -
+
 ## [v0.12.1](https://github.com/weebo-si-operator/weebo-forgejo/compare/0c74a0c1cea82f65a8d09ed6a96d6dc0aaff98a8..v0.12.1) - 2026-11-29
 #### Bug Fixes
 - (**image**) newer core-runtime base, dated exception for pam-libs CVE-2026-137898 - ([0c74a0c](https://github.com/weebo-si-operator/weebo-forgejo/commit/0c74a0c1cea82f65a8d09ed6a96d6dc0aaff98a8)) - Max Batleforc, Claude Fable 5.2
