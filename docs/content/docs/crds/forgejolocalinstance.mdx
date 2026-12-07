@@ -78,15 +78,15 @@ spec:
 
 | Field | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `key` | `string` | yes |  |  |
-| `name` | `string` | yes |  |  |
+| `key` | `string` | yes |  | The key in the `Secret`'s `data` holding the value. |
+| `name` | `string` | yes |  | The `Secret`'s `metadata.name`, in the CR's own namespace. |
 
 ### `spec.tokenSecretRef` [#spec.tokenSecretRef]
 
 | Field | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `key` | `string` | yes |  |  |
-| `name` | `string` | yes |  |  |
+| `key` | `string` | yes |  | The key in the `Secret`'s `data` holding the value. |
+| `name` | `string` | yes |  | The `Secret`'s `metadata.name`, in the CR's own namespace. |
 
 ## Build a manifest
 
