@@ -67,7 +67,7 @@ async-trait = "0.1"
 uuid = { version = "1", features = ["v4"] }
 rand = "0.9"
 sha2 = "0.10"
-ssh-key = { version = "0.6", features = ["ed25519", "getrandom"] }
+ssh-key = { version = "0.7", features = ["ed25519", "getrandom"] }
 reqwest = { version = "0.13", default-features = false, features = ["rustls"] }
 
 # weebo-good-practice: every deny is lifted only by `#[expect(<lint>, reason = "...")]`
