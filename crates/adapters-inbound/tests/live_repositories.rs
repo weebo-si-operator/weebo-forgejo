@@ -30,7 +30,8 @@ const GROUP: &str = "forgejo.weebo.io/v1alpha1";
 /// A fresh OpenSSH ed25519 public key: Forgejo refuses a key it already
 /// knows, and live runs share one instance.
 fn public_key() -> String {
-    ssh_key::PrivateKey::random(&mut ssh_key::rand_core::OsRng, ssh_key::Algorithm::Ed25519)
+    let mut rng = ssh_key::rand_core::UnwrapErr(ssh_key::getrandom::SysRng);
+    ssh_key::PrivateKey::random(&mut rng, ssh_key::Algorithm::Ed25519)
         .unwrap()
         .public_key()
         .to_openssh()

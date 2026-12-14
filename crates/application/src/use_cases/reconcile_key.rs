@@ -11,6 +11,8 @@ use std::collections::BTreeMap;
 use api::common::DeletionPolicy;
 use api::keys::KeySource;
 use domain::error::ReasonCode;
+use ssh_key::getrandom::SysRng;
+use ssh_key::rand_core::UnwrapErr;
 use ssh_key::{Algorithm, LineEnding, PrivateKey};
 
 use crate::ports::{ForgejoGateway, ForgejoRef, GatewayError, RemoteKey, SecretOwner, SecretStore};
@@ -371,8 +373,7 @@ fn same_key(a: &str, b: &str) -> bool {
 fn generate_pair() -> Result<(String, String), Failure> {
     let fail =
         |e: ssh_key::Error| Failure::new(ReasonCode::InvalidSpec, format!("key generation: {e}"));
-    let private =
-        PrivateKey::random(&mut ssh_key::rand_core::OsRng, Algorithm::Ed25519).map_err(fail)?;
+    let private = PrivateKey::random(&mut UnwrapErr(SysRng), Algorithm::Ed25519).map_err(fail)?;
     let public = private.public_key().to_openssh().map_err(fail)?;
     let pem = private.to_openssh(LineEnding::LF).map_err(fail)?;
     Ok((pem.to_string(), public))
