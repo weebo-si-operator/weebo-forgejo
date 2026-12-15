@@ -2,6 +2,14 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.13.1](https://github.com/weebo-si-operator/weebo-forgejo/compare/bfd703cf19d0b951e6c2532664db9d5f4984335f..v0.13.1) - 2026-12-15
+#### Bug Fixes
+- (**image**) core-runtime of 2026-12-14, glibc findings accepted - ([ae33d26](https://github.com/weebo-si-operator/weebo-forgejo/commit/ae33d26ccf2e6523651aac53cd8b7777b0739147)) - Max Batleforc, Claude Opus 5.5
+#### Build system
+- (**deps**) ssh-key 0.7, drop the RUSTSEC-2026-0620 exception - ([bfd703c](https://github.com/weebo-si-operator/weebo-forgejo/commit/bfd703cf19d0b951e6c2532664db9d5f4984335f)) - Max Batleforc, Claude Opus 5.5
+
+- - -
+
 ## [v0.13.0](https://github.com/weebo-si-operator/weebo-forgejo/compare/99075d97d8e8bb5c366b518ed11676ce71fc6739..v0.13.0) - 2026-12-07
 #### Bug Fixes
 - (**deps**) move off the yanked pin-project-lite 0.2.18 and sha2 0.11.2 - ([da7d891](https://github.com/weebo-si-operator/weebo-forgejo/commit/da7d891cd51b21085a47839eb1a84fac3c246f3b)) - Max Batleforc, Claude Opus 5.5
